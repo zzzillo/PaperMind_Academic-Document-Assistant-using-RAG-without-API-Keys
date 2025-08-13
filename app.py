@@ -10,6 +10,7 @@ from operator import add as add_messages
 from PyPDF2 import PdfReader
 import os
 
+
 # Initialize the LLM model with specific parameters
 llm_model = ChatOllama(model="llama3.1:8b", temperature=0)
 
@@ -261,7 +262,7 @@ if user_input:
         st.session_state.conversation_started = True
         user_msg = HumanMessage(content=user_input)
         st.session_state.messages.append(user_msg)
-        
+
         with st.chat_message("user"):
             st.markdown(user_input)
 
