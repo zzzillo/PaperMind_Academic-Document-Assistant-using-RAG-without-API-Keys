@@ -10,9 +10,9 @@ from operator import add as add_messages
 from PyPDF2 import PdfReader
 import os
 
-
+model = "llama3.1:8b"
 # Initialize the LLM model with specific parameters
-llm_model = ChatOllama(model="llama3.1:8b", temperature=0)
+llm_model = ChatOllama(model=model, temperature=0)
 
 def extract_text_from_pdf(pdf_files):
     """Extract and combine text content from multiple PDF files"""
@@ -35,7 +35,7 @@ def split_into_chunks(text):
 
 def build_faiss_index(chunks, save_path="faiss_index"):
     """Create embeddings and build FAISS vector database from text chunks"""
-    embedding_model = OllamaEmbeddings(model="llama3.1:8b")
+    embedding_model = OllamaEmbeddings(model=model)
     vector_store = FAISS.from_texts(chunks, embedding=embedding_model)
     vector_store.save_local(save_path)
     print(f"FAISS index saved at: {save_path}")
