@@ -2,7 +2,7 @@
 
 An intelligent academic document assistant for scholarly research and analysis.
 
-## Screenshot Preview
+## Application Preview
 
 ![PaperMind Application](display.png)
 *PaperMind interface showing document upload and chat functionality*
