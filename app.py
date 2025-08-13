@@ -8,6 +8,8 @@ from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_ollama import OllamaEmbeddings, ChatOllama
 from operator import add as add_messages
 from PyPDF2 import PdfReader
+import re
+import unicodedata
 import os
 
 model = "llama3.1:8b"
@@ -27,6 +29,8 @@ def extract_text_from_pdf(pdf_files):
 
 def split_into_chunks(text):
     """Split large text into manageable chunks for vector storage"""
+    text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"\s+", " ", text)
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=1000,
         chunk_overlap=200
@@ -66,8 +70,7 @@ def retriever_tool(query: str) -> str:
         similar_results = []
         for i, similar_text in enumerate(similar):
             similar_results.append(similar_text.page_content)
-        
-        return "\n".join(similar_results)
+        return '\n\n'.join(similar_results)
     except Exception as e:
         return f"Error retrieving information: {str(e)}"
 
@@ -211,7 +214,7 @@ with st.sidebar:
     
     st.subheader("Upload Your PDFs")
     uploaded_pdf = st.file_uploader(
-        "", 
+        "Upload Here", 
         type=["pdf"], 
         accept_multiple_files=True
     )
