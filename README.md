@@ -9,7 +9,7 @@ An intelligent academic document assistant for scholarly research and analysis.
 
 ## Description
 
-PaperMind is a RAG (Retrieval-Augmented Generation) application built with LangGraph and LangChain using streamlit that helps researchers analyze academic papers and documents. Upload the papers and documents in PDF format and ask questions about their content using natural language.
+PaperMind is a RAG (Retrieval-Augmented Generation) application built with LangGraph and LangChain using Streamlit that helps researchers analyze academic papers and documents. Simply upload your papers in PDF format and ask questions about their content using natural language. This means you can use the app without any API keys from external LLM providers and use your own device as the host for local inference.
 
 **Key Features:**
 - Upload and analyze multiple PDF documents
